@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<meta name="robots" content="noindex, nofollow">
+<title>수행② 미리보기</title>
+<!-- 교사용 미리보기(2026-11-16 교사) — 수행② 사전 안내문·답안지 이미지만. 과학허브 카드는 교사용 계정에만 보인다(숨김일 뿐 잠금 아님) -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e4e6ea;color:#1a1a1a;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:16px}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #999;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:18px;font-weight:700}
+nav{display:flex;gap:8px}
+nav button{min-height:44px;padding:0 16px;font-size:16px;border:1px solid #555;background:#fff;color:#1a1a1a;border-radius:4px;cursor:pointer}
+nav button[aria-pressed="true"]{background:#1a1a1a;color:#fff}
+main{max-width:900px;margin:0 auto;padding:16px}
+section[hidden]{display:none}
+figure{margin:0 0 20px}
+figcaption{font-size:14px;color:#444;margin-bottom:6px}
+img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<header>
+  <h1>수행평가② 미리보기</h1>
+  <nav>
+    <button type="button" data-t="guide" aria-pressed="true">사전 안내문</button>
+    <button type="button" data-t="sheet" aria-pressed="false">답안지</button>
+  </nav>
+</header>
+<main>
+  <section id="guide">
+    <figure><figcaption>사전 안내문 1쪽</figcaption><img src="guide-1.png" alt="수행평가② 사전 안내문 1쪽"></figure>
+    <figure><figcaption>사전 안내문 2쪽</figcaption><img src="guide-2.png" alt="수행평가② 사전 안내문 2쪽" loading="lazy"></figure>
+  </section>
+  <section id="sheet" hidden>
+    <figure><figcaption>답안지 1쪽</figcaption><img src="sheet-1.png" alt="수행평가② 답안지 1쪽" loading="lazy"></figure>
+    <figure><figcaption>답안지 2쪽</figcaption><img src="sheet-2.png" alt="수행평가② 답안지 2쪽" loading="lazy"></figure>
+  </section>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('nav button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.getElementById('guide').hidden = b.dataset.t !== 'guide';
+    document.getElementById('sheet').hidden = b.dataset.t !== 'sheet';
+    window.scrollTo(0, 0);
+  };
+});
+</script>
+</body>
+</html>

@@ -1091,16 +1091,21 @@ function downloadFile(filename, content, mimeType) {
 
 function exportCSV() {
   const data = getAllEarlybirdData();
-  const dates = Object.keys(data).map(k => k.replace('earlybird_', '')).sort();
+  // 날짜 키만 고른다 — earlybird_class_info 는 객체라 .includes 에서 오류가 나 CSV 가 통째로 멈췄었다
+  const dates = Object.keys(data).map(k => k.replace('earlybird_', ''))
+    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Array.isArray(data[`earlybird_${d}`])).sort();
   if (dates.length === 0) { alert('내보낼 데이터가 없습니다.'); return; }
 
-  const header = ['날짜', ...STUDENTS.map(s => `${s.id} ${s.name}`)];
+  const header = ['날짜', '출석 인원', ...STUDENTS.map(s => `${s.id} ${s.name}`)];
   const rows = dates.map(dateStr => {
     const checked = data[`earlybird_${dateStr}`] || [];
-    return [dateStr, ...STUDENTS.map(s => checked.includes(s.id) ? 'O' : '')];
+    const marks = STUDENTS.map(s => checked.includes(s.id) ? 'O' : '');
+    return [dateStr, marks.filter(Boolean).length, ...marks];
   });
+  const totals = ['합계(일수)', '', ...STUDENTS.map(s =>
+    dates.filter(d => data[`earlybird_${d}`].includes(s.id)).length)];
 
-  const csv = '\uFEFF' + [header, ...rows].map(r => r.join(',')).join('\n');
+  const csv = '\uFEFF' + [header, ...rows, totals].map(r => r.join(',')).join('\n');
   const today = todayKey();
   downloadFile(`얼리버드_${today}.csv`, csv, 'text/csv;charset=utf-8');
 }
